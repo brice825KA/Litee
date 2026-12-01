@@ -1,13 +1,14 @@
 <script setup>
 import { ref } from 'vue'
-import logo from '../../assest/image/icon/ic_logo_litee_with_litee.svg'
+import logo from '../../asset/icon/ic_logo_litee_with_litee.svg'
+import { locale, setLocale, t } from '../../locale'
 
 const isMenuOpen = ref(false)
 
 const navItems = [
-  { label: 'Particuliers', to: '/particular' },
-  { label: 'Entreprises', to: '/' },
-  { label: 'Tarifs', to: '/prices' },
+  { labelKey: 'navigation.individuals', to: '/particular' },
+  { labelKey: 'navigation.companies', to: '/' },
+  { labelKey: 'navigation.prices', to: '/prices' },
 ]
 
 const toggleMenu = () => {
@@ -22,7 +23,7 @@ const closeMenu = () => {
 <template>
   <div class="nav-wrapper">
     <nav id="navbar" class="font-calibri">
-      <div id="navdiv" class="flex items-center justify-center p-5 custom-space gap-165">
+      <div id="navdiv" class="flex items-center p-5">
         <div id="logo" class="logo-wrap">
           <router-link to="/"><img :src="logo" alt="logo" class="scale-180"/></router-link>
         </div>
@@ -31,7 +32,7 @@ const closeMenu = () => {
           class="burger-button"
           type="button"
           :class="{ active: isMenuOpen }"
-          aria-label="Ouvrir le menu"
+          :aria-label="t('navigation.menu')"
           @click="toggleMenu"
         >
           <span></span>
@@ -39,12 +40,20 @@ const closeMenu = () => {
           <span></span>
         </button>
 
+        <label class="language-picker">
+          <span class="sr-only">{{ t('navigation.language') }}</span>
+          <select :value="locale" :aria-label="t('navigation.language')" @change="setLocale($event.target.value)">
+            <option value="fr">FR</option>
+            <option value="en">EN</option>
+          </select>
+        </label>
+
         <ul class="nav-links" :class="{ open: isMenuOpen }">
           <li v-for="item in navItems" :key="item.to">
-            <router-link :to="item.to" @click="closeMenu">{{ item.label }}</router-link>
+            <router-link :to="item.to" @click="closeMenu">{{ t(item.labelKey) }}</router-link>
           </li>
           <li class="login-item">
-            <router-link class="connexion-btn" to="/login" @click="closeMenu">Connexion</router-link>
+            <router-link class="connexion-btn" to="/login" @click="closeMenu">{{ t('navigation.login') }}</router-link>
           </li>
         </ul>
       </div>
@@ -67,10 +76,23 @@ const closeMenu = () => {
   width: 100%;
   min-height: 70px;
   position: relative;
+  justify-content: space-between;
+  gap: 1.25rem;
 }
 
 .logo-wrap {
   flex-shrink: 0;
+}
+
+.language-picker select {
+  min-height: 42px;
+  padding: 0 0.75rem;
+  border: 1px solid rgba(17, 24, 39, 0.15);
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
 .logo-wrap img {
@@ -167,6 +189,8 @@ li:hover {
   #navdiv {
     min-height: 60px;
     padding: 0.75rem 0.5rem;
+    justify-content: space-between;
+    gap: 1rem;
   }
 
   .logo-wrap img {
@@ -191,6 +215,21 @@ li:hover {
 @media (max-width: 1024px) {
   .burger-button {
     display: flex;
+    order: 3;
+  }
+
+  .language-picker {
+    order: 2;
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  #navdiv {
+    gap: 0.75rem;
+  }
+
+  .nav-links {
+    order: 4;
   }
 
   .nav-links {

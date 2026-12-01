@@ -1,5 +1,6 @@
 <script setup>
-import companies_1 from '../../assest/image/img_card_companie_2.webp'
+import companies_1 from '../../asset/image/img_card_companie_2.webp'
+import { t } from '../../locale'
 </script>
 
 <template>
@@ -15,20 +16,20 @@ import companies_1 from '../../assest/image/img_card_companie_2.webp'
         <div class="feature-item flex flex-col md:items-end group">
           <div class="flex items-center justify-center md:justify-start gap-3 md:flex-row-reverse mr-15">
             <span class="w-2.5 h-2.5 rounded-full bg-[#FA4A4D] ring-4 ring-red-100 shrink-0"></span>
-            <h3 class="text-2xl font-family-[Work Sans] font-semibold text-[#13193B]">Accessible</h3>
+            <h3 class="text-2xl font-family-[Work Sans] font-semibold text-[#13193B]">{{ t('features.accessible') }}</h3>
           </div>
           <p class="mt-2 text-2xl font-family-[Work Sans] font-light text-[#3E3D53] text-center">
-            Depuis votre navigateur<br>application mobile
+            {{ t('features.accessibleText') }}
           </p>
         </div>
 
         <div class="feature-item flex flex-col md:items-end group pr-10">
           <div class="flex items-center justify-center md:justify-start gap-3 md:flex-row-reverse mr-10">
             <span class="w-2.5 h-2.5 rounded-full bg-[#FA4A4D] ring-4 ring-red-100 shrink-0"></span>
-            <h3 class="text-2xl font-family-[Work Sans] font-semibold text-[#13193B]">Sécurisé et Fiable</h3>
+            <h3 class="text-2xl font-family-[Work Sans] font-semibold text-[#13193B]">{{ t('features.secure') }}</h3>
           </div>
           <p class="pl-3 mt-2 text-2xl font-family-[Work Sans] font-light text-[#3E3D53] text-center">
-            De type bancaire sur toutes vos transactions
+            {{ t('features.secureText') }}
           </p>
         </div>
       </div>
@@ -37,7 +38,7 @@ import companies_1 from '../../assest/image/img_card_companie_2.webp'
         <div class="w-full">
           <img 
             :src="companies_1" 
-            alt="Carte bancaire Litee" 
+            :alt="t('features.cardAlt')"
             class="scale-130" 
             loading="eager" 
           />
@@ -48,20 +49,20 @@ import companies_1 from '../../assest/image/img_card_companie_2.webp'
         <div class="feature-item flex flex-col md:items-start group mr-15 mt-15">
           <div class="flex items-center justify-center md:justify-start gap-3">
             <span class="w-2.5 h-2.5 rounded-full bg-[#FA4A4D] ring-4 ring-red-100 shrink-0"></span>
-            <h3 class="text-2xl font-family-[Work Sans] font-semibold text-[#13193B]">Pas de frais de maintenance</h3>
+            <h3 class="text-2xl font-family-[Work Sans] font-semibold text-[#13193B]">{{ t('features.noFees') }}</h3>
           </div>
           <p class="mt-2 text-2xl font-family-[Work Sans] font-light text-[#3E3D53] text-center ml-10">
-            Ni d'autres frais cachés
+            {{ t('features.noFeesText') }}
           </p>
         </div>
 
         <div class="feature-item flex flex-col md:items-start group pl-10 ml-10">
           <div class="flex items-center justify-center md:justify-start gap-3 ml-10">
             <span class="w-2.5 h-2.5 rounded-full bg-[#FA4A4D] ring-4 ring-red-100 shrink-0"></span>
-            <h3 class="text-2xl font-family-[Work Sans] font-semibold text-[#13193B]">Contrôle total</h3>
+            <h3 class="text-2xl font-family-[Work Sans] font-semibold text-[#13193B]">{{ t('features.control') }}</h3>
           </div>
           <p class="mt-2 text-2xl font-family-[Work Sans] font-light text-[#3E3D53] text-center">
-            Désactiver votre carte quand<br>vous ne l'utilisez pas
+            {{ t('features.controlText') }}
           </p>
         </div>
       </div>

@@ -2,40 +2,38 @@
 import Myfooter from '../../../component/helper/footer.vue'
 import card from '../../helper/carfeatures.vue'
 import bande from '../../helper/bande.vue'
-import icon_one from '../../../assest/image/img_follow_central.webp'
-import icon_two from '../../../assest/image/img_card.webp'
-import icon_three from '../../../assest/image/img_wallet.webp'
-import dash_litee from '../../../assest/image/img_dash_litee_companies_1.webp'
-import companies_2 from '../../../assest/image/img_telephone_companies_3.webp'
-import companies_3 from '../../../assest/image/img_cart_lat_transactions_companies_4.webp'
-import companies_4 from '../../../assest/image/img_transfer_card_companies_5.webp'
+import icon_one from '../../../asset/image/img_follow_central.webp'
+import icon_two from '../../../asset/image/img_card.webp'
+import icon_three from '../../../asset/image/img_wallet.webp'
+import dash_litee from '../../../asset/image/img_dash_litee_companies_1.webp'
+import companies_2 from '../../../asset/image/img_telephone_companies_3.webp'
+import companies_3 from '../../../asset/image/img_cart_lat_transactions_companies_4.webp'
+import companies_4 from '../../../asset/image/img_transfer_card_companies_5.webp'
+import { t } from '../../../locale'
 </script>
 
 <template>
     <div class="companies-hero flex justify-center items-center bg-[#F7FAFB00] pl-30 pr-15 mb-15 pt-20 gap-15">
         <div class="hero-copy w-149 h-143 t-[119px] l-[821px]">
             <div class="">
-                <div class="title-block w-168.75 h-35.75 t-[211px] l-[190px] mb-15">
+                <div class="title-block w-168.75 h-35.75 mb-15">
                     <p class="font-family-[Work Sans] font-bold text-[40px] line-height-100% text-[#3E3D53]">
-                        Cartes de paiements intelligentes<br>
-                        pour vos transactions partout<br>
-                        dans le monde
+                        {{ t('companies.heroTitle') }}
                     </p>
                 </div>
                 <div class="subtitle-block w-152.5 h-21.25 t-[382px] l-[190px] mb-10">
                     <p class="font-family-[Work Sans] font-light text-[24px] line-height-100% text-[#3E3D53]">
-                        Plus de flexibilite et transparance pour vous<br>
-                        permettre de reprendre le controle de vos depenses
+                        {{ t('companies.heroSubtitle') }}
                     </p>
                 </div>
             </div>
             <div class="flex gap-5 hero-form">
-                <div><input class="pl-5 pr-5 w-68.75 h-13.75 t-[542px] l-[190px] rounded-[27.5px] border border-[#D1D5DB] placeholder:text-[#9CA3AF] placeholder:font-family-[Work Sans] placeholder:font-weight-400 placeholder:text-[16px] placeholder:line-height-100%" type="text" placeholder="Email"></div>
-                <div><button class="w-43 h-13.75 t-[542px] l-[475px] rounded-[27.5px] bg-[#FA4A4D] font-family-[Work Sans] font-weight-600 text-[18px] line-height-100% text-[#FFFFFF]">Demande bêta</button></div>
+                <div><input class="pl-5 pr-5 w-68.75 h-13.75 t-[542px] l-[190px] rounded-[27.5px] border border-[#D1D5DB] placeholder:text-[#9CA3AF] placeholder:font-family-[Work Sans] placeholder:font-weight-400 placeholder:text-[16px] placeholder:line-height-100%" type="text" :placeholder="t('common.email')"></div>
+                <div><button class="w-43 h-13.75 t-[542px] l-[475px] rounded-[27.5px] bg-[#FA4A4D] font-family-[Work Sans] font-weight-600 text-[18px] line-height-100% text-[#FFFFFF]">{{ t('companies.betaRequest') }}</button></div>
             </div>
         </div>
         <div class="hero-image w-149 h-143 t-[119px] l-[821px]">
-            <img class="w-149 h-143 t-[119px] l-[821px]" :src="dash_litee" alt="dash">
+            <img class="w-149 h-143 t-[119px] l-[821px]" :src="dash_litee" :alt="t('companies.dashboardAlt')">
         </div>
     </div>
     <!--Ban-->
@@ -43,7 +41,7 @@ import companies_4 from '../../../assest/image/img_transfer_card_companies_5.web
     <!-- Simple Sentences -->
     <div class="flex justify-center items-center bg-[#F7FAFB00] pl-30 pr-15 border-b py-10 border-[#F2F5F7]">
         <p class="font-family-[Work Sans] font-weight-700 text-[36px] font-bold line-height-100% text-[#3E3D53] text-center">
-            Comment ca marche
+            {{ t('companies.howItWorks') }}
         </p>
     </div>
     <!-- trio cards -->
@@ -51,22 +49,22 @@ import companies_4 from '../../../assest/image/img_transfer_card_companies_5.web
         <div id="card1" class="company-step-card justify-center items-center py-5">
             <div class="flex items-center justify-center py-8"><img :src="icon_one" alt=""></div>
             <div class="flex-wrap justify-center items-center text-center space-y-2">
-                <div class="text-[#3E3D53] font-family-[Work Sans] font-medium text-2xl leading-[100%]"><p>Creer votre compte</p></div>
-                <div class="text-[#3E3D53] font-family-[Work Sans] font-light text-2xl leading-[100%]"><p>Remplissez le formulaire<br>avec vos informations<br>de base pour<br>commencer. Votre<br>compte Litee est pret<br>en quelques minutes.</p></div>
+                <div class="text-[#3E3D53] font-family-[Work Sans] font-medium text-2xl leading-[100%]"><p>{{ t('companies.stepCreateTitle') }}</p></div>
+                <div class="text-[#3E3D53] font-family-[Work Sans] font-light text-2xl leading-[100%]"><p>{{ t('companies.stepCreateText') }}</p></div>
             </div>
         </div>
         <div id="card1" class="company-step-card justify-center items-center py-5">
             <div class="flex items-center justify-center py-5"><img :src="icon_two" alt=""></div>
             <div class="flex-wrap justify-center items-center text-center space-y-5">
-                <div class="text-[#3E3D53] font-family-[Work Sans] font-meduim text-2xl leading-[100%]"><p>Generez votre carte</p></div>
-                <div class="text-[#3E3D53] font-family-[Work Sans] font-light text-2xl leading-[100%]"><p>En un clic, generez une carte<br>virtuelle acceptee partout<br>dans le monde. Nous vous<br>delivrons les cartes physiques<br>au besoin dans les 48h.</p></div>
+                <div class="text-[#3E3D53] font-family-[Work Sans] font-meduim text-2xl leading-[100%]"><p>{{ t('companies.stepCardTitle') }}</p></div>
+                <div class="text-[#3E3D53] font-family-[Work Sans] font-light text-2xl leading-[100%]"><p>{{ t('companies.stepCardText') }}</p></div>
             </div>
         </div>
         <div id="card1" class="company-step-card justify-center items-center py-5">
             <div class="flex items-center justify-center py-5"><img :src="icon_three" alt=""></div>
             <div class="flex-wrap justify-center items-center text-center space-y-2">
-                <div class="text-[#3E3D53] font-family-[Work Sans] font-medium text-2xl leading-[100%]"><p>Alimenter votre carte</p></div>
-                <div class="text-[#3E3D53] font-family-[Work Sans] font-light text-2xl leading-[100%]"><p>Choissisez le moyen de<br>rechargement qui vous<br>convient et recharger votre<br>carte pour commencer par<br>effectuer des paiements</p></div>
+                <div class="text-[#3E3D53] font-family-[Work Sans] font-medium text-2xl leading-[100%]"><p>{{ t('companies.stepFundTitle') }}</p></div>
+                <div class="text-[#3E3D53] font-family-[Work Sans] font-light text-2xl leading-[100%]"><p>{{ t('companies.stepFundText') }}</p></div>
             </div>
         </div>
     </div>
@@ -74,29 +72,25 @@ import companies_4 from '../../../assest/image/img_transfer_card_companies_5.web
     <!-- Foot -->
      <div class="feature-pair feature-pair-reverse flex justify-center items-center bg-[#F7FAFB00] gap-80">
         <div class="feature-image-wrap">
-            <img class="" :src="companies_2" alt="dash">
+            <img class="" :src="companies_2" :alt="t('companies.phoneAlt')">
         </div>
         <div class="feature-copy">
             <div class="text-block">
                 <div class="feature-title">
                     <p class="font-family-[Work Sans] font-bold text-[30px] leading-[100%] text-[#3E3D53]">
-                        Rechargement par mobile<br>
-                        money et compte bancaire
+                        {{ t('companies.mobileMoneyTitle') }}
                     </p>
                 </div>
                 <div class="feature-text w-152.5 h-21.25 l-[190px]">
                     <p class="font-family-[Work Sans] font-light text-[24px] leading-[152%] text-[#3E3D53]">
-                        Nous vous offrons la possibilites d'utiliser<br>
-                        votre compte mobile money disponibles<br>
-                        dans votre pays ou encore votre compte<br>
-                        bancaire.
+                        {{ t('companies.mobileMoneyText') }}
                     </p>
                 </div>
             </div>
             <div class="flex gap-5 mt-20">
                 <div class="w-13.5 h-1.25 t-[2645px] l-[758px] bg-[#FA4A4D] mt-3"></div>
                 <div class="">
-                    <p class="font-family-[Work Sans] font-meduim text-[18px] leading-[152%] text-[#3E3D53]">Voir les banques et GSM couverts</p>
+                    <p class="font-family-[Work Sans] font-meduim text-[18px] leading-[152%] text-[#3E3D53]">{{ t('companies.coverage') }}</p>
                 </div>
             </div>
         </div>
@@ -106,50 +100,41 @@ import companies_4 from '../../../assest/image/img_transfer_card_companies_5.web
             <div class="text-block">
                 <div class="feature-title pb-10">
                     <p class="font-family-[Work Sans] font-bold text-[30px] leading-[100%] text-[#3E3D53]">
-                        Aperçu des dépenses en<br>temps réel<br>
+                        {{ t('companies.expensesTitle') }}
                     </p>
                 </div>
                 <div class="feature-text">
                     <p class="font-family-[Work Sans] font-light text-[24px] leading-[152%] text-[#3E3D53]">
-                        Nous gardons une traçabilité de vos<br>
-                        transactions et vous savez où va votre argent.<br>
-                        Vous recevez des notifications en temps réel<br>
-                        des transactions opérées sur votre carte.<br>
-                        Si vous ne reconnaissez pas une transaction,<br>
-                        signalez-le aussitôt.
+                        {{ t('companies.expensesText') }}
                     </p>
                 </div>
             </div>
         </div>
         <div class="feature-image-wrap">
-            <img class="" :src="companies_3" alt="dash">
+            <img class="" :src="companies_3" :alt="t('companies.transactionsAlt')">
         </div>
     </div>
      <div class="feature-pair feature-pair-reverse flex justify-center items-center bg-[#F7FAFB00] gap-50 pb-15">
         <div class="feature-image-wrap w-1/4">
-            <img class="w-135.5 h-132.75" :src="companies_4" alt="dash">
+            <img class="w-135.5 h-132.75" :src="companies_4" :alt="t('companies.transferAlt')">
         </div>
         <div class="feature-copy">
             <div class="text-block">
                 <div class="feature-title">
                     <p class="font-family-[Work Sans] font-bold text-[30px] leading-[100%] text-[#3E3D53]">
-                        Transfert d'argent de<br>
-                        carte a carte
+                        {{ t('companies.transferTitle') }}
                     </p>
                 </div>
                 <div class="feature-text pt-10">
                     <p class="font-family-[Work Sans] font-light text-[24px] leading-[152%] text-[#3E3D53]">
-                        Plue aucune frontiere pour envoyer de<br>
-                        l'argent et a moindre cout. Recharger votre<br>
-                        cartes et faites balader les fonds partout dans<br>
-                        le monde.
+                        {{ t('companies.transferText') }}
                     </p>
                 </div>
             </div>
             <div class="flex gap-5 mt-10">
                 <div class="w-13.5 h-1.25 t-[2645px] l-[758px] bg-[#FA4A4D] mt-3"></div>
                 <div class="">
-                    <p class="font-family-[Work Sans] font-medium text-[18px] leading-[152%] text-[#3E3D53]">Voir les tarifs</p>
+                    <p class="font-family-[Work Sans] font-medium text-[18px] leading-[152%] text-[#3E3D53]">{{ t('companies.viewPrices') }}</p>
                 </div>
             </div>
         </div>

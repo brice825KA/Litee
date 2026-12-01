@@ -1,6 +1,7 @@
 <script setup>
-import facebook from '../../assest/image/img_f.webp'
-import linkedin from '../../assest/image/img_in.webp'
+import facebook from '../../asset/image/img_f.webp'
+import linkedin from '../../asset/image/img_in.webp'
+import { t } from '../../locale'
 </script>
 
 <template>
@@ -8,36 +9,31 @@ import linkedin from '../../assest/image/img_in.webp'
         <div class="footer-grid-wrapper">
             <div class="footer-grid py-10">
                 <div id="firstcol" class="footer-col">
-                    <div class="pb-2"><span><p>2018, LITEE</p></span></div>
-                    <p class="">A, propos<br>Carrière</p>
+                    <div class="pb-2"><span><p>{{ t('footer.copyright') }}</p></span></div>
+                    <p class="">{{ t('footer.about') }}<br>{{ t('footer.careers') }}</p>
                 </div>
                 <div id="secondcol" class="footer-col">
-                    <div class="pb-2"><span><p>Nous contacter</p></span></div>
-                    <p class="">Confidentialité<br>Cookies<br>Sécurité<br>Conditions d'utilisation</p>
+                    <div class="pb-2"><span><p>{{ t('footer.contact') }}</p></span></div>
+                    <p class="">{{ t('footer.privacy') }}<br>{{ t('footer.cookies') }}<br>{{ t('footer.security') }}<br>{{ t('footer.terms') }}</p>
                 </div>
                 <div id="thirdcol" class="footer-col">
-                    <div class="pb-2"><span><p>Nous contacter</p></span></div>
+                    <div class="pb-2"><span><p>{{ t('footer.contact') }}</p></span></div>
                     <p>contact@getlitee.com</p>
                     <div class="footer-phone pt-1 text-[20px]">00229 66 43 47 66</div>
                     <div class="flex space-x-4 mt-2 justify-center md:justify-start">
-                        <img :src="facebook" alt="Facebook">
-                        <img :src="linkedin" alt="LinkedIn">
+                        <img :src="facebook" class="w-10 h-10" alt="Facebook">
+                        <img :src="linkedin" class="w-10 h-10" alt="LinkedIn">
                     </div>
                 </div>
             </div>
         </div>
         <div id="bottom" class="pb-10 pt-5 border-t border-[#FFFFFF] text-left">
-            <p>Une startup de 41Devs, LLC</p>
+            <p>{{ t('footer.startup') }}</p>
         </div>
     </div>
 </template>
 
 <style scoped>
-img {
-    width: 42px;
-    height: 42px;
-}
-
 span p {
     font-weight: 500;
     font-size: 20px;
@@ -116,3 +112,5 @@ p {
     }
 }
 </style>
+
+mx-1 text-center

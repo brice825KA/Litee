@@ -1,5 +1,6 @@
 <script setup>
-import ellipse from '../../assest/image/img_bottom_reuse.webp'
+import ellipse from '../../asset/image/img_bottom_reuse.webp'
+import { t } from '../../locale'
 </script>
 
 <template>
@@ -8,12 +9,10 @@ import ellipse from '../../assest/image/img_bottom_reuse.webp'
             <div class="items-center justify-center flex pb-5">
                 <img :src="ellipse" alt="ellipse" loading="lazy">
             </div>
-            <p>Fini les tracasseries a la banque. Si vous<br>
-                essayez Litee, vous en tomberez amoureux.<br>
-                Vraiment cool cette solution.
-            </p>
+            <p>{{ t('footer.quote') }}</p>
         </div>
     </div>
+
 </template>
 
 <style scoped>

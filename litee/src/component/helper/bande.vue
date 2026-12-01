@@ -1,9 +1,9 @@
 <script setup>
-import bande_1 from '../../assest/image/icon/ic_bande_1.svg'
-import bande_2 from '../../assest/image/icon/ic_bande_2.svg'
-import bande_3 from '../../assest/image/icon/ic_bande_3.svg'
-import bande_4 from '../../assest/image/icon/ic_bande_4.svg'
-import bande_5 from '../../assest/image/icon/ic_bande_5.svg'
+import bande_1 from '../../asset/icon/ic_bande_1.svg'
+import bande_2 from '../../asset/icon/ic_bande_2.svg'
+import bande_3 from '../../asset/icon/ic_bande_3.svg'
+import bande_4 from '../../asset/icon/ic_bande_4.svg'
+import bande_5 from '../../asset/icon/ic_bande_5.svg'
 const items = [
     bande_1,
     //bande_2,
@@ -43,4 +43,3 @@ const items = [
 
 <style scoped>
 </style>
-
